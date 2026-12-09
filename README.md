@@ -2,6 +2,21 @@
 
 Research companion for a study of Random Forest monitoring in simulated BB84 quantum key distribution. The experiment asks how reliably a detector recognizes interception when noise and loss vary across three known channel regimes. Held-out test sessions come from the same regimes represented in training.
 
+## Code and datasets
+
+[BB84 simulator](bb84.py) · [NumPy dependency](requirements.txt)
+
+| Synthetic session data | Rows | Use |
+|---|---:|---|
+| [Training](known_v2_train.csv) | 5,400 | Fit detectors |
+| [Validation](known_v2_validation.csv) | 1,800 | Select model and threshold |
+| [Held-out test](known_v2_test.csv) | 1,800 | Original evaluation |
+| [Fresh confirmatory test](paper_v3_fresh_confirmatory_test.csv) | 1,800 | Evaluate the frozen detector on new simulated sessions |
+
+Each split contains equal numbers of benign (label 0) and interception (label 1) sessions. Each row represents one simulated session. Read columns by name, since the fresh file places the label earlier in the header.
+
+The model inputs are qber, detection_rate, sifted_ratio, qber_z, qber_x, qber_block_std, detection_block_std and sifted_entropy. Session identifiers, seeds, configured rates and attack labels are metadata and should be excluded from the predictor matrix. The archive below contains the statistical tables and result checker.
+
 ## Run the checks
 
 Download and extract [the project archive](bb84-monitoring-study.zip). From the extracted project root, run the following with Python 3. The first command needs only the standard library. The simulator uses NumPy.
