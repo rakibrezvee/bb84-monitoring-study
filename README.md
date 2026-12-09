@@ -17,7 +17,18 @@ Each split contains equal numbers of benign (label 0) and interception (label 1)
 
 The model inputs are qber, detection_rate, sifted_ratio, qber_z, qber_x, qber_block_std, detection_block_std and sifted_entropy. Session identifiers, seeds, configured rates and attack labels are metadata and should be excluded from the predictor matrix. The archive below contains the statistical tables and result checker.
 
-## Run the checks
+## Train and evaluate the clean baseline
+
+From the cloned repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python train_baseline.py
+```
+
+[Training script](train_baseline.py) fits the forest on the training split and chooses the threshold on validation only. In the pinned environment the threshold was 0.380. The original test produced 761/900 detections and 166/900 false alarms; the archived experiment reported 761 and 167. The fresh test produced 769/900 detections versus 770 in the archived run. The cause of these one-session differences has not been established. Use the archived estimates when quoting the paper.
+
+## Run the archived result checks
 
 Download and extract [the project archive](bb84-monitoring-study.zip). From the extracted project root, run the following with Python 3. The first command needs only the standard library. The simulator uses NumPy.
 
@@ -27,7 +38,7 @@ python -m pip install -r requirements.txt
 python -c "from src.bb84 import simulate_bb84_session; print(simulate_bb84_session(seed=42)['qber'])"
 ```
 
-The simulator example produces the quantum bit error rate for an ideal session. The result checker reads the archived study tables and verifies their denominators and percentages. Model fitting and the full experiment are outside this release.
+The simulator example produces the quantum bit error rate for an ideal session. The result checker reads the archived study tables and verifies their denominators and percentages. The separate training script covers the clean baseline forest.
 
 ## Study design
 
